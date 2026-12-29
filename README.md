@@ -1,5 +1,19 @@
 # Debonet Homebrew tap
 
+## vdiff and vmerge
+
+Install either terminal tool individually.
+
+```sh
+brew install debonet/tap/vdiff
+brew install debonet/tap/vmerge
+```
+
+Run `vdiff old.txt new.txt` to compare files. Run
+`vmerge old.txt new.txt > merged.txt` to save an interactive merge.
+
+## saferm
+
 This tap packages the macOS saferm tools, shell templates, and manpages. The
 formula pins the published saferm commit `9e3ede7` and verifies the source
 archive before installation. The formula uses Homebrew's Python.
