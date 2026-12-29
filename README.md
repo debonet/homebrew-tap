@@ -1,29 +1,50 @@
 # Homebrew tap for saferm
 
 This tap packages the macOS saferm tools, shell templates, and manpages. The
-initial formula pins the published saferm commit `9e3ede7` and verifies the
-source archive before installation. The formula uses Homebrew's Python.
+formula pins the published saferm commit `9e3ede7` and verifies the source
+archive before installation. The formula uses Homebrew's Python.
 
-## Install from the local tap
+## Install with optional shell setup
 
 ```sh
 brew tap debonet/saferm "$HOME/@homebrew-saferm"
-brew install debonet/saferm/saferm
-brew test debonet/saferm/saferm
+brew trust --command debonet/saferm/install-saferm
+brew install-saferm
 ```
 
-The formula exposes `saferemove`, `saferecover`, `safesnapshot`, `safexpunge`,
-their compatibility names `saferm` and `safeexpunge`, plus `install-shell`
-and `migrate-legacy-dumpster`.
+The command completes the Homebrew install and then asks in an interactive
+terminal:
 
-To review the optional shell setup after linking the package, run
-`install-shell --dry-run --bin-dir "$(brew --prefix)/bin"`. Use `--apply`
-when you're ready to update your startup files. The shared Homebrew bin
-directory keeps the aliases usable across formula upgrades.
+```text
+Install shell aliases [Y]es/[N]o/[D]ry-run/[?]info
+```
 
-Use `brew install --skip-link debonet/saferm/saferm` for a side-by-side trial.
-Run a trial command directly from the keg:
+**Y** applies the shell settings. **N** or Enter skips setup. **D** previews the
+changes and **?** shows the alias targets. Both return to the prompt. In an
+unattended install, the command skips shell setup. The setup uses Homebrew's
+shared bin directory so the aliases work across upgrades.
+
+The alias targets are:
+
+```text
+rm -> saferemove
+undel -> saferestore
+expunge -> safexpunge
+delete -> original rm
+ss -> safesnapshot
+```
+
+`unrm` also uses `saferestore`. The `saferecover` command remains available.
+
+## Package-only installation
+
+Use `brew install debonet/saferm/saferm` when you want the package by itself.
+For a side-by-side trial, run `brew install --skip-link debonet/saferm/saferm`.
+Run a command directly from the trial keg:
 
 ```sh
 "$(brew --prefix debonet/saferm/saferm)/bin/saferemove" --help
 ```
+
+Test a linked install with `brew test debonet/saferm/saferm`. To test an
+unlinked install, add `--force` to the test command.
