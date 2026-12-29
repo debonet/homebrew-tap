@@ -99,8 +99,8 @@ esac
         ):
             self.assertIn(mapping, output)
         self.assertEqual(self.log.read_text().splitlines(), [
-            "brew install debonet/saferm/saferm",
-            "brew link debonet/saferm/saferm",
+            "brew install debonet/tap/saferm",
+            "brew link debonet/tap/saferm",
             f"install-shell --dry-run --bin-dir {self.bin}",
             f"install-shell --apply --bin-dir {self.bin}",
         ])

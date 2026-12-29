@@ -1,4 +1,4 @@
-# Homebrew tap for saferm
+# Debonet Homebrew tap
 
 This tap packages the macOS saferm tools, shell templates, and manpages. The
 formula pins the published saferm commit `9e3ede7` and verifies the source
@@ -7,8 +7,8 @@ archive before installation. The formula uses Homebrew's Python.
 ## Install with optional shell setup
 
 ```sh
-brew tap debonet/saferm "$HOME/@homebrew-saferm"
-brew trust --command debonet/saferm/install-saferm
+brew tap debonet/tap "$HOME/@homebrew-tap"
+brew trust --command debonet/tap/install-saferm
 brew install-saferm
 ```
 
@@ -38,13 +38,13 @@ ss -> safesnapshot
 
 ## Package-only installation
 
-Use `brew install debonet/saferm/saferm` when you want the package by itself.
-For a side-by-side trial, run `brew install --skip-link debonet/saferm/saferm`.
+Use `brew install debonet/tap/saferm` when you want the package by itself.
+For a side-by-side trial, run `brew install --skip-link debonet/tap/saferm`.
 Run a command directly from the trial keg:
 
 ```sh
-"$(brew --prefix debonet/saferm/saferm)/bin/saferemove" --help
+"$(brew --prefix debonet/tap/saferm)/bin/saferemove" --help
 ```
 
-Test a linked install with `brew test debonet/saferm/saferm`. To test an
+Test a linked install with `brew test debonet/tap/saferm`. To test an
 unlinked install, add `--force` to the test command.
