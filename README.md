@@ -11,6 +11,7 @@ brew install debonet/tap/vmerge
 
 Run `vdiff old.txt new.txt` to compare files. Run
 `vmerge old.txt new.txt > merged.txt` to save an interactive merge.
+Each formula installs its own manual. Open it with `man vdiff` or `man vmerge`.
 
 ## saferm
 
