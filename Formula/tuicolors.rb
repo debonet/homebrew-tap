@@ -3,9 +3,9 @@ class Tuicolors < Formula
 
   desc "Show shell and application states with terminal colors in Ghostty"
   homepage "https://github.com/debonet/tuicolors"
-  url "https://github.com/debonet/tuicolors/archive/refs/tags/v3.0.1.tar.gz"
-  version "3.0.1"
-  sha256 "8f7419fb2f23f6fb54053b313eb62b0fc0bcaec3377d126cd138abd94b6ad719"
+  url "https://github.com/debonet/tuicolors/archive/refs/tags/v4.0.0.tar.gz"
+  version "4.0.0"
+  sha256 "51c11f7141226bd86db8d31da3497a987bd83f74e28b9e862569419d42643686"
 
   depends_on "python@3.14"
   depends_on :macos
@@ -39,7 +39,8 @@ class Tuicolors < Formula
     (libexec/"modules/default-theme-pack").install Dir["modules/default-theme-pack/*.yml"],
                                                    "modules/default-theme-pack/LICENSE",
                                                    "modules/default-theme-pack/README.md"
-    (libexec/"theme-packs").install "theme-packs/coolors-trending"
+    (libexec/"theme-packs").install "theme-packs/coolors-trending",
+                                   "theme-packs/visual-styles"
     man1.install "man/man1/tuicolors.1"
     man5.install "man/man5/tuicolors.5"
 
