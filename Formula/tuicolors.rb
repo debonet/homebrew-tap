@@ -3,9 +3,9 @@ class Tuicolors < Formula
 
   desc "Show shell and application states with terminal colors in Ghostty"
   homepage "https://github.com/debonet/tuicolors"
-  url "https://github.com/debonet/tuicolors/archive/refs/tags/v4.0.0.tar.gz"
-  version "4.0.0"
-  sha256 "51c11f7141226bd86db8d31da3497a987bd83f74e28b9e862569419d42643686"
+  url "https://github.com/debonet/tuicolors/archive/refs/tags/v5.0.1.tar.gz"
+  version "5.0.1"
+  sha256 "f72048d1e05abe890aa668ce9b0224676c7a4d59fbd083f58bf888987d726f1a"
 
   depends_on "python@3.14"
   depends_on :macos
@@ -36,7 +36,10 @@ class Tuicolors < Formula
     Pathname.glob("modules/*/src").each do |source|
       (libexec/source.dirname).install source
     end
-    (libexec/"modules/default-theme-pack").install Dir["modules/default-theme-pack/*.yml"],
+    stock_themes = Pathname.glob("modules/default-theme-pack/[a-z]*").select do |source|
+      source.file? && source.extname.empty?
+    end
+    (libexec/"modules/default-theme-pack").install stock_themes,
                                                    "modules/default-theme-pack/LICENSE",
                                                    "modules/default-theme-pack/README.md"
     (libexec/"theme-packs").install "theme-packs/coolors-trending",
@@ -54,8 +57,8 @@ class Tuicolors < Formula
 
   def caveats
     <<~EOS
-      Run tuicolors setup to register bundled themes and choose app support.
-      To do both steps together, use brew install-tuicolors.
+      Bundled themes are available immediately. Run tuicolors setup to choose app support.
+      To install and configure in one command, use brew install-tuicolors.
     EOS
   end
 
@@ -65,11 +68,14 @@ class Tuicolors < Formula
     assert_predicate man5/"tuicolors.5", :exist?
     refute_predicate testpath/".tuicolors", :exist?
     ENV["XDG_CONFIG_HOME"] = (testpath/"config").to_s
+    theme_names = shell_output("#{bin}/tuicolors theme list").lines.map(&:chomp)
+    %w[default cobalt_denim style_focus].each { |name| assert_includes theme_names, name }
+    refute_predicate testpath/"config/tuicolors/themes", :exist?
     system bin/"tuicolors", "setup"
     assert_predicate testpath/".tuicolors", :exist?
     refute_predicate testpath/".zshrc", :exist?
     refute_predicate testpath/".codex/hooks.json", :exist?
-    assert_includes shell_output("#{bin}/tuicolors theme list").lines.map(&:chomp), "default"
+    refute_predicate testpath/"config/tuicolors/themes", :exist?
 
     %w[bash fish tcsh zsh].each do |shell|
       script = shell_output("#{bin}/tuicolors _shell-path #{shell}").strip
