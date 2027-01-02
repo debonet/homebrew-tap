@@ -3,9 +3,9 @@ class Tuicolors < Formula
 
   desc "Show shell and application states with terminal colors in Ghostty"
   homepage "https://github.com/debonet/tuicolors"
-  url "https://github.com/debonet/tuicolors/archive/refs/tags/v5.0.1.tar.gz"
-  version "5.0.1"
-  sha256 "f72048d1e05abe890aa668ce9b0224676c7a4d59fbd083f58bf888987d726f1a"
+  url "https://github.com/debonet/tuicolors/archive/refs/tags/v5.0.2.tar.gz"
+  version "5.0.2"
+  sha256 "3be02b018dd537a4e79aca5138dfebcb5a24e8f704d9115d82b1fc26ead7eab8"
 
   depends_on "python@3.14"
   depends_on :macos
@@ -50,6 +50,7 @@ class Tuicolors < Formula
     (bin/"tuicolors").write <<~SH
       #!/bin/sh
       export TUICOLORS_EXECUTABLE="#{opt_bin}/tuicolors"
+      export TUICOLORS_HOMEBREW_PREFIX="#{HOMEBREW_PREFIX}"
       exec "#{libexec}/venv/bin/python" "#{libexec}/bin/tuicolors" "$@"
     SH
     bin.install_symlink "tuicolors" => "tuicolor"
